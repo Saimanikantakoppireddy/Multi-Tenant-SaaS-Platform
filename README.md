@@ -1,8 +1,9 @@
 # Multi‑Tenant SaaS Platform
 
-A production‑grade, scalable **B2B SaaS application** built to demonstrate advanced multi‑tenancy, secure role‑based access control (RBAC), and tenant data isolation.
+## 🌟 Project Overview
+This is a production‑grade, scalable **B2B SaaS application** I built to demonstrate my expertise in advanced multi‑tenancy, secure role‑based access control (RBAC), and tenant data isolation.
 
-This project is a complete "SaaS‑in‑a‑Box" solution featuring a **React 19** frontend, **Node.js/Express** backend, **PostgreSQL** database, and full **Docker** orchestration. It is designed to simulate a real‑world Enterprise application where data security and tenant separation are paramount.
+I designed this project as a complete "SaaS‑in‑a‑Box" solution featuring a **React 19** frontend, **Node.js/Express** backend, **PostgreSQL** database, and full **Docker** orchestration. My focus was on simulating a real‑world Enterprise application where data security and tenant separation are paramount.
 
 ---
 
