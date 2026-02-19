@@ -46,7 +46,7 @@ export const createUser = async (req, res) => {
       [id, tenantId, email.toLowerCase(), hash, fullName, role]
     );
 
-    await logAudit(tenantId, req.user.id, "CREATE", "user", id);
+    await logAudit(tenantId, req.user.userId, "CREATE", "user", id);
 
     res.status(201).json({ success: true, data: { id, email, fullName, role } });
   } catch (err) {
@@ -123,7 +123,7 @@ export const updateUser = async (req, res) => {
       [fullName, role, userId]
     );
 
-    await logAudit(requesterTenantId || targetUser.tenant_id, req.user.id, "UPDATE", "user", userId);
+    await logAudit(requesterTenantId || targetUser.tenant_id, req.user.userId, "UPDATE", "user", userId);
 
     res.json({ success: true, message: "User updated successfully" });
   } catch (err) {
@@ -136,7 +136,7 @@ export const updateUser = async (req, res) => {
 export const deleteUser = async (req, res) => {
   try {
     const { userId } = req.params;
-    const requesterId = req.user.id;
+    const requesterId = req.user.userId;
     const requesterTenantId = req.user.tenantId;
 
     if (userId === requesterId) {
@@ -153,7 +153,7 @@ export const deleteUser = async (req, res) => {
 
     await pool.query("DELETE FROM users WHERE id=$1", [userId]);
 
-    await logAudit(requesterTenantId || targetUser.tenant_id, req.user.id, "DELETE", "user", userId);
+    await logAudit(requesterTenantId || targetUser.tenant_id, req.user.userId, "DELETE", "user", userId);
 
     res.json({ success: true, message: "User deleted successfully" });
   } catch (err) {

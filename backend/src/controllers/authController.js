@@ -138,7 +138,7 @@ export const getMe = async (req, res) => {
     res.json({
       success: true,
       user: {
-        id: user.id,
+        id: user.userId,
         email: user.email,
         role: user.role,
         tenantId: user.tenantId

@@ -79,7 +79,7 @@ export const updateTenant = async (req, res) => {
     // Audit Log
     await logAudit(
       tenantId,
-      req.user.id,
+      req.user.userId,
       "UPDATE",
       "tenant",
       tenantId,

@@ -127,7 +127,7 @@ export const updateTask = async (req, res) => {
       [title, description, priority, assigned_to, due_date, status, taskId]
     );
 
-    await logAudit(tenantId, req.user.id, "UPDATE", "task", taskId);
+    await logAudit(tenantId, req.user.userId, "UPDATE", "task", taskId);
 
     res.json({ success: true, message: "Task updated successfully" });
   } catch (err) {
@@ -153,7 +153,7 @@ export const updateTaskStatus = async (req, res) => {
       [status, taskId]
     );
 
-    await logAudit(tenantId, req.user.id, "UPDATE_STATUS", "task", taskId);
+    await logAudit(tenantId, req.user.userId, "UPDATE_STATUS", "task", taskId);
 
     res.json({ success: true, message: "Task status updated" });
   } catch (err) {
@@ -173,7 +173,7 @@ export const deleteTask = async (req, res) => {
 
     await pool.query("DELETE FROM tasks WHERE id=$1", [taskId]);
 
-    await logAudit(tenantId, req.user.id, "DELETE", "task", taskId);
+    await logAudit(tenantId, req.user.userId, "DELETE", "task", taskId);
 
     res.json({ success: true, message: "Task deleted successfully" });
   } catch (err) {

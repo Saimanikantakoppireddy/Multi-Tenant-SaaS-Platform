@@ -7,13 +7,13 @@ import { allowRoles } from "../middleware/roleMiddleware.js";
 const router = express.Router();
 
 // Project Routes
-router.post("/", authMiddleware, allowRoles("tenant_admin", "project_manager"), createProject);
+router.post("/", authMiddleware, allowRoles("tenant_admin"), createProject);
 router.get("/", authMiddleware, getProjects);
-router.put("/:projectId", authMiddleware, allowRoles("tenant_admin", "project_manager"), updateProject);
-router.delete("/:projectId", authMiddleware, allowRoles("tenant_admin", "project_manager"), deleteProject);
+router.put("/:projectId", authMiddleware, allowRoles("tenant_admin"), updateProject);
+router.delete("/:projectId", authMiddleware, allowRoles("tenant_admin"), deleteProject);
 
 // Nested Task Routes: /api/projects/:projectId/tasks
-router.post("/:projectId/tasks", authMiddleware, allowRoles("tenant_admin", "project_manager", "user"), createTask); // Users can create tasks? Spec doesn't forbid. Assuming yes.
+router.post("/:projectId/tasks", authMiddleware, allowRoles("tenant_admin", "user"), createTask); // Users can create tasks? Spec doesn't forbid. Assuming yes.
 router.get("/:projectId/tasks", authMiddleware, getTasks);
 
 export default router;

@@ -43,8 +43,7 @@ I designed this project as a complete "SaaS‑in‑a‑Box" solution featuring a
 ### 👤 Role‑Based Access Control (RBAC)
 The platform enforces a strict hierarchy:
 *   **Tenant Admin:** Full control. Can invite users, manage subscription limits, and delete projects.
-*   **Project Manager:** Can create/delete specific projects and tasks but cannot manage users.
-*   **Member:** Read‑only access to projects; strictly blocked from creating data.
+*   **User (Member):** Can create manage tasks within projects, but cannot manage other users or billing.
 
 ### ⚡ Core Functionality
 *   **Project & Task Management:** Create, track, and update project status with real‑time UI feedback.
@@ -56,14 +55,14 @@ The platform enforces a strict hierarchy:
 
 ## 🔐 Roles & Permissions Table
 
-| Permission | 👑 Tenant Admin | 👔 Project Manager | 👤 Member |
-| :--- | :---: | :---: | :---: |
-| **Invite Users** | ✅ | ❌ | ❌ |
-| **Create Project** | ✅ | ❌ | ❌ |
-| **Delete Project** | ✅ | ✅ | ❌ |
-| **Create Task** | ✅ | ✅ | ❌ |
-| **Delete Task** | ✅ | ✅ | ❌ |
-| **View Dashboard** | ✅ | ✅ | ✅ |
+| Permission | 👑 Tenant Admin | 👤 User |
+| :--- | :---: | :---: |
+| **Invite Users** | ✅ | ❌ |
+| **Create Project** | ✅ | ❌ |
+| **Delete Project** | ✅ | ❌ |
+| **Create Task** | ✅ | ✅ |
+| **Delete Task** | ✅ | ✅ |
+| **View Dashboard** | ✅ | ✅ |
 
 ---
 

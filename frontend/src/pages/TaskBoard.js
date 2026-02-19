@@ -103,7 +103,7 @@ export default function TaskBoard() {
             </div>
 
             {/* Quick Add Task */}
-            {['tenant_admin', 'project_manager'].includes(user?.role) && (
+            {['tenant_admin', 'user'].includes(user?.role) && (
                 <div className="card" style={{
                     marginBottom: 'var(--spacing-lg)',
                     display: 'flex',
@@ -196,7 +196,7 @@ export default function TaskBoard() {
                                     <option value="completed">Done</option>
                                 </select>
 
-                                {['tenant_admin', 'project_manager'].includes(user?.role) && (
+                                {['tenant_admin', 'user'].includes(user?.role) && (
                                     <button
                                         onClick={(e) => { e.stopPropagation(); handleDeleteTask(t.id); }}
                                         style={{ background: 'none', border: 'none', color: '#ef4444', cursor: 'pointer', marginLeft: '0.5rem' }}

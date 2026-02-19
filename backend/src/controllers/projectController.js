@@ -117,7 +117,7 @@ export const updateProject = async (req, res) => {
       [name, description, status, projectId]
     );
 
-    await logAudit(tenantId, req.user.id, "UPDATE", "project", projectId);
+    await logAudit(tenantId, req.user.userId, "UPDATE", "project", projectId);
 
     res.json({ success: true, message: "Project updated successfully" });
   } catch (err) {
@@ -137,7 +137,7 @@ export const deleteProject = async (req, res) => {
 
     await pool.query("DELETE FROM projects WHERE id=$1", [projectId]);
 
-    await logAudit(tenantId, req.user.id, "DELETE", "project", projectId);
+    await logAudit(tenantId, req.user.userId, "DELETE", "project", projectId);
 
     res.json({ success: true, message: "Project deleted successfully" });
   } catch (err) {
