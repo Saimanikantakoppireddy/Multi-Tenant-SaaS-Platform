@@ -4,7 +4,7 @@ import { useParams, useNavigate } from "react-router-dom";
 import { Plus, CheckCircle, Clock, AlertCircle } from "lucide-react";
 
 export default function TaskBoard() {
-    const { id } = useParams(); // Project ID
+    const { projectId } = useParams(); // Project ID
     const navigate = useNavigate();
     const [tasks, setTasks] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -19,12 +19,19 @@ export default function TaskBoard() {
                 setUser(res.data.user);
             })
             .catch(err => console.error("Failed to fetch user", err));
-        fetchTasks();
-    }, [id]);
+        if (projectId) {
+            fetchTasks();
+        } else {
+            setLoading(false);
+            console.error("Missing projectId");
+        }
+    }, [projectId]);
 
     const fetchTasks = async () => {
+        if (!projectId) return;
         try {
-            const res = await api.get(`/tasks/${id}`);
+            console.log("Project ID:", projectId);
+            const res = await api.get(`/projects/${projectId}/tasks`);
             setTasks(res.data.data || []);
         } catch (error) {
             console.error("Failed to fetch tasks", error);
@@ -34,18 +41,23 @@ export default function TaskBoard() {
     };
 
     const handleCreateTask = async (e) => {
+        if (!projectId) return;
         if (e.key === "Enter" && newTaskTitle.trim()) {
             setIsCreating(true);
             try {
-                const res = await api.post("/tasks", {
+                const payload = {
                     title: newTaskTitle,
-                    projectId: id
-                });
+                    description: "",
+                    priority: "medium",
+                    assignedTo: null,
+                    dueDate: null
+                };
+                await api.post(`/projects/${projectId}/tasks`, payload);
                 setNewTaskTitle("");
-                // Optimistically add to list
-                setTasks([res.data.data, ...tasks]);
+                fetchTasks(); // Re-fetch tasks to update UI list
             } catch (error) {
                 console.error("Failed to create task", error);
+                alert(error.response?.data?.message || "Failed to create task");
             } finally {
                 setIsCreating(false);
             }
@@ -64,10 +76,11 @@ export default function TaskBoard() {
 
     const handleStatusChange = async (taskId, newStatus) => {
         try {
-            await api.put(`/tasks/${taskId}`, { status: newStatus });
+            await api.patch(`/tasks/${taskId}/status`, { status: newStatus });
             fetchTasks();
         } catch (err) {
             console.error(err);
+            alert(err.response?.data?.message || "Failed to update task status");
         }
     };
 

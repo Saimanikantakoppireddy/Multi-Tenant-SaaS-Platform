@@ -24,13 +24,14 @@ export default function Dashboard() {
         const name = prompt("Enter project name:");
         if (!name) return;
 
-        const description = prompt("Enter project description (optional):");
+        const description = prompt("Enter project description (optional):") || "";
 
         try {
             const res = await api.post("/projects", { name, description });
             setProjects([res.data.data, ...projects]);
         } catch (err) {
             console.error("Failed to create project", err);
+            alert(err.response?.data?.message || "Failed to create project");
         }
     };
 

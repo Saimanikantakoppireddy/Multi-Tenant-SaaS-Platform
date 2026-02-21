@@ -8,13 +8,30 @@ export default function Users() {
     const [isCreating, setIsCreating] = useState(false);
     const [newUser, setNewUser] = useState({ email: "", fullName: "", role: "user" });
 
+    const [userContext, setUserContext] = useState(null);
+
     useEffect(() => {
-        fetchUsers();
+        // First get the current user context to know our tenantId
+        api.get("/auth/me")
+            .then(res => {
+                setUserContext(res.data.user);
+                fetchUsers(res.data.user.tenantId);
+            })
+            .catch(err => {
+                console.error("Failed to fetch user context", err);
+                setLoading(false);
+            });
     }, []);
 
-    const fetchUsers = async () => {
+    const fetchUsers = async (tenantId) => {
+        if (!tenantId) {
+            console.error("Missing tenantId for Users fetch");
+            setLoading(false);
+            return;
+        }
         try {
-            const res = await api.get("/users");
+            console.log("Using tenantId:", tenantId);
+            const res = await api.get(`/tenants/${tenantId}/users`);
             setUsers(res.data.data || []);
         } catch (err) {
             console.error(err);
@@ -25,11 +42,22 @@ export default function Users() {
 
     const handleCreateUser = async (e) => {
         e.preventDefault();
+        if (!userContext?.tenantId) {
+            alert("No tenantId context available");
+            return;
+        }
         try {
-            await api.post("/users", newUser);
+            const payload = {
+                email: newUser.email,
+                password: "Temp@123", // Adding the missing required field
+                fullName: newUser.fullName,
+                role: newUser.role
+            };
+
+            await api.post(`/tenants/${userContext.tenantId}/users`, payload);
             setIsCreating(false);
             setNewUser({ email: "", fullName: "", role: "user" });
-            fetchUsers();
+            fetchUsers(userContext.tenantId);
             alert("User invited! Temporary password: Temp@123");
         } catch (err) {
             alert(err.response?.data?.message || "Failed to invite user");
@@ -39,8 +67,9 @@ export default function Users() {
     const handleDeleteUser = async (id) => {
         if (!window.confirm("Are you sure you want to delete this user?")) return;
         try {
+            // Delete endpoint is global per user, not scoped over tenant
             await api.delete(`/users/${id}`);
-            fetchUsers();
+            if (userContext?.tenantId) fetchUsers(userContext.tenantId);
         } catch (err) {
             alert(err.response?.data?.message || "Failed to delete user");
         }

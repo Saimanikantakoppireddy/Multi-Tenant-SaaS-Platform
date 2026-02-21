@@ -26,7 +26,7 @@ function App() {
         <Route path="/" element={isAuthenticated ? <MainLayout /> : <Navigate to="/login" />}>
           <Route index element={<Dashboard />} />
           <Route path="users" element={<Users />} />
-          <Route path="projects/:id" element={<TaskBoard />} />
+          <Route path="projects/:projectId" element={<TaskBoard />} />
         </Route>
       </Routes>
     </BrowserRouter>
